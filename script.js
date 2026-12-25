@@ -242,7 +242,7 @@ const scratchCanvas = document.getElementById("scratchCanvas");
 const scratchHint = document.getElementById("scratchHint");
 const revealDateBtn = document.getElementById("revealDateBtn");
 const scratchCtx = scratchCanvas.getContext("2d", { willReadFrequently: true });
-const venueMapUrl = "https://maps.app.goo.gl/YmMjJi6adh98oZns9";
+const venueMapUrl = "https://www.google.com/maps?cid=18018614711668999614&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAMYASAF";
 let scratching = false;
 let dateRevealed = false;
 let scratchStarted = false;
