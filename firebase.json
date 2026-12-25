@@ -1,0 +1,11 @@
+{
+  "hosting": {
+    "public": ".",
+    "site": "h-c-invite",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ]
+  }
+}
