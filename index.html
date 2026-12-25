@@ -8,27 +8,29 @@
   <meta name="description" content="Reception on 19 January after 6:30 pm and wedding on 20 January, 9:00–10:30 am at Kalaignar Arivalayam, Villupuram." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Allura&family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,600;0,6..96,700;1,6..96,500&family=Manrope:wght@400;500;600;700&family=Noto+Sans+Tamil:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Allura&family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Manrope:wght@400;500;600;700&family=Noto+Sans+Tamil:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body class="invite-locked">
   <div class="silk" aria-hidden="true"></div>
   <div class="grain" aria-hidden="true"></div>
   <div class="sparkles" aria-hidden="true"></div>
+  <div class="aurora" aria-hidden="true"></div>
+  <div class="petals" id="petals" aria-hidden="true"></div>
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
 
   <div class="veil" id="veil">
+    <div class="veil-burst" aria-hidden="true"></div>
     <div class="veil-card">
       <div class="ornament" aria-hidden="true"></div>
-      <p class="tamil-kicker">திருமண அழைப்பிதழ்</p>
-      <p class="veil-kicker">With the blessings of our families</p>
+      <p class="tamil-kicker">Hot Tea; Cold IceCream; Two polars; One life</p>
+      <p class="veil-kicker">With the blessings of our families & friends</p>
       <h1 class="veil-names">
         <span>S. Chandrakumar</span>
         <em>and</em>
         <span>P. Hemalatha</span>
       </h1>
-      <p class="veil-date">19 · 20 January 2027 · Villupuram</p>
       <button class="seal-btn" id="openInvite" type="button">Open the invitation</button>
-      <p class="veil-note">The song begins when you open this.</p>
     </div>
   </div>
 
@@ -38,32 +40,73 @@
       <span class="corner tr" aria-hidden="true"></span>
       <span class="corner bl" aria-hidden="true"></span>
       <span class="corner br" aria-hidden="true"></span>
-      <p class="eyebrow">A thread that started with one word</p>
+      <p class="eyebrow rise">A thread that started with one word</p>
       <div class="open-chat" aria-hidden="true">
-        <div class="bubble bubble-him">Hi <span>19 Jul · 10:31 pm</span></div>
-        <div class="bubble bubble-her">Hii <span>20 Jul · 11:00 am</span></div>
+        <div class="bubble bubble-him">Hi <span>19 Jul · 7:45 pm</span></div>
+        <div class="bubble bubble-her">Hii <span>19  Jul · 8:05 pm</span></div>
       </div>
-      <p class="tamil-kicker">திருமண அழைப்பிதழ்</p>
-      <h1>
+      <p class="tamil-kicker rise">Two techies; One repo; Lifetime SLA</p>
+      <h1 class="rise">
         <span>S. Chandrakumar</span>
         <em>and</em>
         <span>P. Hemalatha</span>
       </h1>
-      <p class="hero-line">From a first Hi to a January morning in Villupuram.</p>
-      <div class="hero-meta">
-        <span>19 · 20 January 2027</span>
-        <span>Kalaignar Arivalayam</span>
+      <p class="hero-line rise">From a first Hi to a lifetime SLA.</p>
+      <div class="hero-meta rise">
       </div>
-      <figure class="hero-photo">
-        <button class="photo-open" type="button" data-photo="photos/rings.jpg" data-caption="The rings">
-          <img src="photos/rings.jpg" alt="Chandrakumar and Hemalatha holding their rings" width="2000" height="1334" />
+
+      <figure class="hero-photo photo-stage" id="heroStage">
+        <div class="stage-seal" aria-hidden="true">
+          <span>Forehead to forehead</span>
+        </div>
+        <div class="photo-curtains" aria-hidden="true">
+          <span class="curtain curtain-left"></span>
+          <span class="curtain curtain-right"></span>
+        </div>
+        <div class="iris" aria-hidden="true"></div>
+        <button class="photo-open living-photo" type="button" data-photo="photos/rings.jpg" data-caption="Forehead to forehead">
+          <img src="photos/rings.jpg" alt="Chandrakumar and Hemalatha with their foreheads together" width="2000" height="1334" />
+          <span class="photo-sheen" aria-hidden="true"></span>
+          <span class="photo-dust" aria-hidden="true"></span>
         </button>
+        <div class="reveal-flash" aria-hidden="true"></div>
       </figure>
-      <a class="scroll-cue" href="#countdown">Enter the evening</a>
+      <a class="scroll-cue rise" href="#dateReveal">Scratch to find the day</a>
     </div>
   </header>
 
   <main>
+    <section class="panel scratch-panel" id="dateReveal">
+      <p class="section-label">A date worth uncovering</p>
+      <h2>Scratch the foil</h2>
+
+      <div class="scratch-card" id="scratchCard">
+        <div class="scratch-prize" id="scratchPrize">
+          <p class="prize-kicker">Save the Date</p>
+          <p class="prize-date">19 <span>&amp;</span> 20</p>
+          <p class="prize-month">January 2027</p>
+          <div class="prize-split">
+            <p><strong>Reception</strong> Tuesday, after 6:30 pm</p>
+            <p><strong>Wedding</strong> Wednesday, 9:00 – 10:30 am</p>
+          </div>
+          <p class="prize-place">Kalaignar Arivalayam, Villupuram</p>
+          <span class="prize-direction" aria-hidden="true">
+            <svg viewBox="0 0 48 68" width="28" height="40" focusable="false">
+              <path fill="#EA4335" d="M24 0C12.4 0 3 9.4 3 21c0 15.8 21 47 21 47s21-31.2 21-47C45 9.4 35.6 0 24 0z"/>
+              <path fill="#FBBC04" d="M24 0C12.4 0 3 9.4 3 21c0 6.4 3.4 14.6 7.2 22.2L24 28.6V0z"/>
+              <path fill="#34A853" d="M10.2 43.2C15.4 54.6 24 68 24 68s8.6-13.4 13.8-24.8L24 28.6 10.2 43.2z"/>
+              <path fill="#4285F4" d="M45 21c0-11.6-9.4-21-21-21v28.6l13.8 14.6C41.6 35.6 45 27.4 45 21z"/>
+              <circle cx="24" cy="21" r="8.2" fill="#fff"/>
+            </svg>
+          </span>
+        </div>
+        <canvas id="scratchCanvas" width="640" height="420" aria-hidden="true"></canvas>
+        <div class="scratch-spark" id="scratchSpark" aria-hidden="true"></div>
+      </div>
+      <p class="scratch-hint" id="scratchHint">Scratch the copper foil</p>
+      <button class="btn btn-ghost reveal-fallback" id="revealDateBtn" type="button">Reveal the date</button>
+    </section>
+
     <section class="panel countdown-panel" id="countdown">
       <p class="section-label">Counting the evenings</p>
       <h2>Until the reception lights come on</h2>
@@ -82,30 +125,34 @@
       <p class="lede">These are the photos that still feel like us.</p>
 
       <div class="featured-photos">
-        <figure>
-          <button class="photo-open" type="button" data-photo="photos/first-look.jpg" data-caption="Looking at each other">
+        <figure class="reveal-photo" data-motion="left">
+          <button class="photo-open living-photo" type="button" data-photo="photos/first-look.jpg" data-caption="Looking at each other">
             <img src="photos/first-look.jpg" alt="Hemalatha and Chandrakumar smiling at each other" width="2000" height="1334" loading="lazy" />
+            <span class="photo-sheen" aria-hidden="true"></span>
           </button>
           <figcaption>Looking at each other</figcaption>
         </figure>
-        <figure>
-          <button class="photo-open" type="button" data-photo="photos/mural.jpg" data-caption="One evening, one wall">
+        <figure class="reveal-photo" data-motion="right">
+          <button class="photo-open living-photo" type="button" data-photo="photos/mural.jpg" data-caption="One evening, one wall">
             <img src="photos/mural.jpg" alt="The couple standing by a painted wall" width="1500" height="2000" loading="lazy" />
+            <span class="photo-sheen" aria-hidden="true"></span>
           </button>
           <figcaption>One evening, one wall</figcaption>
         </figure>
       </div>
 
       <div class="gallery" id="gallery">
-        <figure>
-          <button class="photo-open" type="button" data-photo="photos/valley.jpg" data-caption="The long view">
+        <figure class="reveal-photo" data-motion="rise">
+          <button class="photo-open living-photo" type="button" data-photo="photos/valley.jpg" data-caption="The long view">
             <img src="photos/valley.jpg" alt="The couple sitting on a hilltop looking at the valley" width="1500" height="2000" loading="lazy" />
+            <span class="photo-sheen" aria-hidden="true"></span>
           </button>
           <figcaption>The long view</figcaption>
         </figure>
-        <figure class="wide">
-          <button class="photo-open" type="button" data-photo="photos/gift.jpg" data-caption="A small gift, a big smile">
+        <figure class="wide reveal-photo" data-motion="iris">
+          <button class="photo-open living-photo" type="button" data-photo="photos/gift.jpg" data-caption="A small gift, a big smile">
             <img src="photos/gift.jpg" alt="Hemalatha receiving a gift from Chandrakumar" width="2000" height="1500" loading="lazy" />
+            <span class="photo-sheen" aria-hidden="true"></span>
           </button>
           <figcaption>A small gift, a big smile</figcaption>
         </figure>
@@ -190,7 +237,7 @@
     <section class="panel venue-panel" id="venue">
       <p class="section-label">Where</p>
       <h2>Kalaignar Arivalayam</h2>
-      <p class="lede">Gowtham Nagar, Virattikuppam, Villupuram, Tamil Nadu 605602</p>
+      <p class="lede">Villupuram, Tamil Nadu 605602</p>
       <p class="quiet">About a kilometre from Villupuram Junction. The same hall for both the reception and the wedding.</p>
 
       <div class="venue-actions">
