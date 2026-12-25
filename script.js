@@ -46,20 +46,6 @@ function tick() {
 tick();
 setInterval(tick, 1000);
 
-const loveBtn = document.getElementById("loveBtn");
-const loveReply = document.getElementById("loveReply");
-loveBtn.addEventListener("click", () => {
-  loveReply.hidden = false;
-  loveBtn.textContent = "Said it back";
-});
-
-const sapBtn = document.getElementById("sapBtn");
-const sapReply = document.getElementById("sapReply");
-sapBtn.addEventListener("click", () => {
-  sapReply.hidden = false;
-  sapBtn.textContent = "Saptacha";
-});
-
 function toIcsDate(date) {
   return date.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}Z$/, "Z");
 }
@@ -170,7 +156,9 @@ bgSong.volume = 0.55;
 function setMusicUi(playing) {
   document.body.classList.toggle("music-on", playing);
   musicFab.setAttribute("aria-pressed", playing ? "true" : "false");
-  musicFab.querySelector(".music-fab-label").textContent = playing ? "Pause" : "Song";
+  musicFab.setAttribute("aria-label", playing ? "Pause the wedding song" : "Play the wedding song");
+  musicFab.querySelector(".music-fab-status").textContent = playing ? "Song playing" : "Song paused";
+  musicFab.querySelector(".music-fab-label").textContent = playing ? "Tap to pause" : "Tap to play";
 }
 
 function playSong() {
@@ -306,6 +294,8 @@ function canvasPoint(event) {
   };
 }
 
+let lastScratchCheck = 0;
+
 function scratchAt(event) {
   if (dateRevealed) return;
   const point = canvasPoint(event);
@@ -315,6 +305,11 @@ function scratchAt(event) {
   scratchCtx.arc(point.x, point.y, radius, 0, Math.PI * 2);
   scratchCtx.fill();
   scratchStarted = true;
+  const now = performance.now();
+  if (now - lastScratchCheck > 80) {
+    lastScratchCheck = now;
+    maybeFinishScratch();
+  }
 }
 
 function scratchedRatio() {
@@ -340,7 +335,7 @@ function revealDate() {
   scratchCard.setAttribute("tabindex", "0");
   scratchCard.setAttribute("aria-label", "Open directions to Kalaignar Arivalayam in Google Maps");
   document.body.classList.add("date-revealed");
-  heroDate.textContent = "19 · 20 January 2027";
+  if (heroDate) heroDate.textContent = "19 · 20 January 2027";
   scratchHint.textContent = "Tap the card for directions";
   revealDateBtn.hidden = true;
   window.setTimeout(() => {
@@ -350,7 +345,7 @@ function revealDate() {
 
 function maybeFinishScratch() {
   if (!scratchStarted || dateRevealed) return;
-  if (scratchedRatio() > 0.48) revealDate();
+  if (scratchedRatio() >= 0.05) revealDate();
 }
 
 function startScratch(event) {
