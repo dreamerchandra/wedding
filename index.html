@@ -8,7 +8,7 @@
   <meta name="description" content="Reception on 19 January after 6:30 pm and wedding on 20 January, 9:00–10:30 am at Kalaignar Arivalayam, Villupuram." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Allura&family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Manrope:wght@400;500;600;700&family=Noto+Sans+Tamil:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Great+Vibes&family=Noto+Sans+Tamil:wght@400;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body class="invite-locked">
@@ -17,6 +17,7 @@
   <div class="sparkles" aria-hidden="true"></div>
   <div class="aurora" aria-hidden="true"></div>
   <div class="petals" id="petals" aria-hidden="true"></div>
+  <div class="rose-field" id="rosePetals" aria-hidden="true"></div>
   <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
 
   <div class="veil" id="veil">
@@ -27,7 +28,7 @@
       <p class="veil-kicker">With the blessings of our families & friends</p>
       <h1 class="veil-names">
         <span>S. Chandrakumar</span>
-        <em>and</em>
+        <em>&amp;</em>
         <span>P. Hemalatha</span>
       </h1>
       <button class="seal-btn" id="openInvite" type="button">Open the invitation</button>
@@ -103,7 +104,7 @@
         <canvas id="scratchCanvas" width="640" height="420" aria-hidden="true"></canvas>
         <div class="scratch-spark" id="scratchSpark" aria-hidden="true"></div>
       </div>
-      <p class="scratch-hint" id="scratchHint">Scratch the copper foil</p>
+      <p class="scratch-hint" id="scratchHint">Scratch the gold</p>
       <button class="btn btn-ghost reveal-fallback" id="revealDateBtn" type="button">Reveal the date</button>
     </section>
 
@@ -258,7 +259,7 @@
 
       <div class="venue-actions">
         <a class="btn" href="https://www.google.com/maps?cid=18018614711668999614&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAMYASAF" target="_blank" rel="noopener noreferrer">Open in Maps</a>
-        <button class="btn btn-ghost" id="calendarBtn" type="button">Add both days</button>
+        <button class="btn btn-ghost" id="calendarBtn" type="button">Add to calendar</button>
       </div>
 
       <div class="map-wrap">
@@ -286,12 +287,12 @@
   <footer class="close">
     <div class="ornament" aria-hidden="true"></div>
     <p class="tamil">தங்கள் வருகையை அன்புடன் எதிர்பார்க்கிறோம்</p>
-    <h2>S. Chandrakumar &amp; P. Hemalatha</h2>
-    <p>Come hungry. Come early on the 20th.</p>
+    <h2><span>S. Chandrakumar</span> &amp; <span>P. Hemalatha</span></h2>
+    <p>Come hungry. Come early on the 19th.</p>
     <a href="#top">Back to the first Hi</a>
   </footer>
 
-  <audio id="bgSong" src="audio/song.mp3" loop preload="auto"></audio>
+  <audio id="bgSong" src="audio/song.mp3" preload="auto"></audio>
 
   <button class="music-fab" id="musicFab" type="button" aria-pressed="false" aria-label="Play the wedding song">
     <span class="music-fab-disc" aria-hidden="true"></span>

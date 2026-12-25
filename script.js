@@ -46,50 +46,9 @@ function tick() {
 tick();
 setInterval(tick, 1000);
 
-function toIcsDate(date) {
-  return date.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}Z$/, "Z");
-}
-
 document.getElementById("calendarBtn").addEventListener("click", () => {
-  const receptionEnd = new Date("2027-01-19T21:30:00+05:30");
-  const weddingStart = new Date("2027-01-20T09:00:00+05:30");
-  const weddingEnd = new Date("2027-01-20T10:30:00+05:30");
-  const stamp = toIcsDate(new Date());
-  const location = "Kalaignar Arivalayam, Gowtham Nagar, Virattikuppam, Villupuram, Tamil Nadu 605602";
-
-  const ics = [
-    "BEGIN:VCALENDAR",
-    "VERSION:2.0",
-    "PRODID:-//Chandrakumar Hemalatha//Wedding//EN",
-    "CALSCALE:GREGORIAN",
-    "BEGIN:VEVENT",
-    "UID:reception-20270119@chandrakumar-hemalatha",
-    `DTSTAMP:${stamp}`,
-    `DTSTART:${toIcsDate(receptionStart)}`,
-    `DTEND:${toIcsDate(receptionEnd)}`,
-    "SUMMARY:Chandrakumar & Hemalatha Reception",
-    `LOCATION:${location}`,
-    "DESCRIPTION:Reception after 6:30 pm.",
-    "END:VEVENT",
-    "BEGIN:VEVENT",
-    "UID:wedding-20270120@chandrakumar-hemalatha",
-    `DTSTAMP:${stamp}`,
-    `DTSTART:${toIcsDate(weddingStart)}`,
-    `DTEND:${toIcsDate(weddingEnd)}`,
-    "SUMMARY:Chandrakumar & Hemalatha Wedding",
-    `LOCATION:${location}`,
-    "DESCRIPTION:Wedding ceremony 9:00 to 10:30 am.",
-    "END:VEVENT",
-    "END:VCALENDAR",
-  ].join("\r\n");
-
-  const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement("a");
-  link.href = url;
-  link.download = "chandrakumar-hemalatha-wedding.ics";
-  link.click();
-  URL.revokeObjectURL(url);
+  const calendarUrl = new URL("chandrakumar-hemalatha-wedding.ics", window.location.href).href;
+  window.location.href = calendarUrl;
 });
 
 const photoButtons = Array.from(document.querySelectorAll(".photo-open"));
@@ -214,20 +173,37 @@ bgSong.addEventListener("pause", () => setMusicUi(false));
 function spawnPetals() {
   if (reduceMotion) return;
   const field = document.getElementById("petals");
-  const count = window.innerWidth < 700 ? 10 : 18;
+  const count = window.innerWidth < 700 ? 4 : 5;
   for (let i = 0; i < count; i += 1) {
     const petal = document.createElement("span");
     petal.className = "petal";
     petal.style.left = `${Math.random() * 100}%`;
-    petal.style.animationDuration = `${10 + Math.random() * 12}s`;
-    petal.style.animationDelay = `${Math.random() * 8}s`;
-    petal.style.width = `${8 + Math.random() * 10}px`;
-    petal.style.height = `${12 + Math.random() * 12}px`;
+    petal.style.animationDuration = `${8 + Math.random() * 14}s`;
+    petal.style.animationDelay = `${Math.random() * 10}s`;
+    petal.style.fontSize = `${10 + Math.random() * 16}px`;
+    petal.style.opacity = `${0.45 + Math.random() * 0.5}`;
+    field.appendChild(petal);
+  }
+}
+
+function spawnRosePetals() {
+  if (reduceMotion) return;
+  const field = document.getElementById("rosePetals");
+  const count = window.innerWidth < 700 ? 14 : 22;
+  for (let i = 0; i < count; i += 1) {
+    const petal = document.createElement("span");
+    petal.className = "rose-petal";
+    petal.style.left = `${Math.random() * 100}%`;
+    petal.style.animationDuration = `${9 + Math.random() * 12}s`;
+    petal.style.animationDelay = `${Math.random() * 9}s`;
+    petal.style.width = `${11 + Math.random() * 10}px`;
+    petal.style.height = `${15 + Math.random() * 12}px`;
     field.appendChild(petal);
   }
 }
 
 spawnPetals();
+spawnRosePetals();
 
 const cursorGlow = document.getElementById("cursorGlow");
 window.addEventListener("pointermove", (event) => {
@@ -252,27 +228,27 @@ function paintFoil() {
   const width = scratchCanvas.width;
   const height = scratchCanvas.height;
   const foil = scratchCtx.createLinearGradient(0, 0, width, height);
-  foil.addColorStop(0, "#f0d2b0");
-  foil.addColorStop(0.22, "#c46a45");
-  foil.addColorStop(0.48, "#f6e4cc");
-  foil.addColorStop(0.72, "#8d4528");
-  foil.addColorStop(1, "#e4c39a");
+  foil.addColorStop(0, "#ffe9a0");
+  foil.addColorStop(0.22, "#f0c14a");
+  foil.addColorStop(0.48, "#fff3c4");
+  foil.addColorStop(0.72, "#c4891a");
+  foil.addColorStop(1, "#f6d36a");
   scratchCtx.globalCompositeOperation = "source-over";
   scratchCtx.fillStyle = foil;
   scratchCtx.fillRect(0, 0, width, height);
 
-  scratchCtx.fillStyle = "rgba(255, 248, 236, 0.16)";
+  scratchCtx.fillStyle = "rgba(255, 248, 220, 0.28)";
   for (let i = 0; i < 90; i += 1) {
     scratchCtx.beginPath();
     scratchCtx.arc(Math.random() * width, Math.random() * height, Math.random() * 2.4, 0, Math.PI * 2);
     scratchCtx.fill();
   }
 
-  scratchCtx.fillStyle = "rgba(28, 39, 64, 0.72)";
-  scratchCtx.font = `600 ${Math.round(width * 0.045)}px Manrope, sans-serif`;
+  scratchCtx.fillStyle = "rgba(58, 28, 84, 0.82)";
+  scratchCtx.font = `700 ${Math.round(width * 0.045)}px Cinzel, serif`;
   scratchCtx.textAlign = "center";
   scratchCtx.fillText("SCRATCH TO REVEAL", width / 2, height / 2 - 8);
-  scratchCtx.font = `500 ${Math.round(width * 0.028)}px Manrope, sans-serif`;
+  scratchCtx.font = `600 ${Math.round(width * 0.028)}px Cinzel, serif`;
   scratchCtx.fillText("THE WEDDING DATE", width / 2, height / 2 + 28);
 }
 

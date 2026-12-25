@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Chandrakumar Hemalatha//Wedding//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:reception-20270119@chandrakumar-hemalatha
+DTSTAMP:20261225T000000Z
+DTSTART:20270119T130000Z
+DTEND:20270119T160000Z
+SUMMARY:Chandrakumar & Hemalatha Reception
+LOCATION:Kalaignar Arivalayam\, Gowtham Nagar\, Virattikuppam\, Villupuram\, Tamil Nadu 605602
+DESCRIPTION:Reception after 6:30 pm.
+END:VEVENT
+BEGIN:VEVENT
+UID:wedding-20270120@chandrakumar-hemalatha
+DTSTAMP:20261225T000000Z
+DTSTART:20270120T033000Z
+DTEND:20270120T050000Z
+SUMMARY:Chandrakumar & Hemalatha Wedding
+LOCATION:Kalaignar Arivalayam\, Gowtham Nagar\, Virattikuppam\, Villupuram\, Tamil Nadu 605602
+DESCRIPTION:Wedding ceremony 9:00 to 10:30 am.
+END:VEVENT
+END:VCALENDAR
